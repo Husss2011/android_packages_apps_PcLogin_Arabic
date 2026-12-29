@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AccessibilityNew
 import androidx.compose.material.icons.rounded.Bedtime
@@ -78,6 +77,7 @@ import org.lineageos.pclogin.core.LoginScreen
 import org.lineageos.pclogin.core.LoginUser
 import org.lineageos.pclogin.core.PowerAction
 import org.lineageos.pclogin.core.PowerRules
+import org.lineageos.pcui.scroll.desktopVerticalScroll
 import kotlin.math.roundToInt
 
 /** The toolbar's menus. */
@@ -224,7 +224,7 @@ private fun KeyboardMenu(keyboard: KeyboardState, actions: MenuActions, onClose:
     var isAll by remember { mutableStateOf(false) }
     val layouts = mapOf(true to keyboard.all, false to keyboard.suggested).getValue(isAll)
     MenuHeader(R.string.keyboard_layout)
-    Column(Modifier.heightIn(max = 360.dp).verticalScroll(rememberScrollState())) {
+    Column(Modifier.heightIn(max = 360.dp).desktopVerticalScroll(rememberScrollState())) {
         layouts.forEachIndexed { index, layout ->
             RadioRow(layout.label, layout.code, layout == keyboard.current, Modifier.firstFocus(index == 0)) {
                 actions.onChooseLayout(layout.descriptor)
