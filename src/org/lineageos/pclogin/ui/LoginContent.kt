@@ -28,7 +28,6 @@ import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.PersonOutline
 import androidx.compose.material3.CircularProgressIndicator
@@ -91,6 +90,7 @@ import org.lineageos.pclogin.core.Busy
 import org.lineageos.pclogin.core.LoginScreen
 import org.lineageos.pclogin.core.Panel
 import org.lineageos.pclogin.core.RemovalScreen
+import org.lineageos.pcui.scroll.desktopVerticalScroll
 
 /** What the screen's cards, panel and toolbar do. */
 class LoginActions(
@@ -194,7 +194,7 @@ fun LoginContent(states: LoginStates, avatars: UserAvatars, actions: LoginAction
                     translationX = direction * CARDS_SHIFT.toPx() * mapOf(true to 0f, false to progress).getValue(isReduced)
                 }
                 .then(Modifier.clearAndSetSemantics { }.takeIf { isOpen } ?: Modifier)
-                .verticalScroll(rememberScrollState()),
+                .desktopVerticalScroll(rememberScrollState()),
         ) {
             Column(
                 Modifier.fillMaxWidth().heightIn(min = screenHeight).padding(top = 140.dp, bottom = TOOLBAR_ROOM, start = 24.dp, end = 24.dp),

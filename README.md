@@ -30,7 +30,7 @@ lock screen's bouncer.
 - **"Choose an account"** (28sp) over a grid of **cards** (192x216dp, 24dp corners, 16dp apart): the
   user's picture (88dp) or the system's default one, the name (18sp) and "Session open" with a green
   dot when the user's session runs. Users oldest first; five or more wrap to a second row, and the
-  grid scrolls when it does not fit. **Guest** and **Add** are outlined cards with a dashed edge.
+  grid scrolls when it does not fit (also by dragging with the mouse or touchpad, with a scrollbar). **Guest** and **Add** are outlined cards with a dashed edge.
   Add user and the guest are hidden when the device has a single user, when a policy or the system
   user's restrictions forbid adding users (`DISALLOW_ADD_USER`, `DISALLOW_ADD_GUEST`, also when an
   admin policy sets them on any user) or when the product turns guests off
@@ -176,6 +176,9 @@ In Soong: `PcLoginCoreTests` (`java_test_host`).
 - local manifest: `<project path="packages/apps/PcLogin" name="android_packages_apps_PcLogin" remote="pc" revision="lineage-24.0" />`
 - `vendor/pc/ui/pc_login.mk` (branch `login`) adds `PcLogin`; it pulls `privapp-permissions-pclogin.xml`
   and `preinstalled-packages-pclogin.xml` through `required`.
+- `PcUiCompose` (`vendor/pc/ui/compose`): the account grid and the keyboard layout list use its
+  `desktopVerticalScroll`, so a mouse or touchpad drag scrolls them and a scrollbar shows.
+  `tools/typecheck.sh` compiles its sources with the app.
 
 ## Not done yet
 

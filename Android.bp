@@ -35,6 +35,7 @@ android_app {
     system_ext_specific: true,
     static_libs: [
         "PcLoginCore",
+        "PcUiCompose",
         "androidx.activity_activity",
         "androidx.activity_activity-compose",
         "androidx.lifecycle_lifecycle-viewmodel",
